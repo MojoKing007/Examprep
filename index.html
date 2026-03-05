@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi Baby — Current Affairs Quiz 2024-25</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Mulish:wght@300;400;600;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0b0e17;
+            --paper: #f5f0e8;
+            --saffron: #e8650a;
+            --saffron2: #ff8c3a;
+            --green: #1a6b0f;
+            --green2: #2da818;
+            --navy: #0f1f4b;
+            --gold: #c9910a;
+            --red: #c0392b;
+            --muted: #8a8070;
+            --card: #fffdf7;
+            --border: #ddd5c0;
+            --correct: #1a6b0f;
+            --wrong: #c0392b;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --pink: #ff6b9d;
+            --pink2: #ff9bbe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Mulish', sans-serif;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23f5f0e8'/%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23e8e0cc' opacity='0.4'/%3E%3C/svg%3E");
+        }
+
+        .screen {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* ══ HOME ══ */
+        #home {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+        }
+
+        #home.active {
+            display: flex;
+        }
+
+        .home-header {
+            background: var(--navy);
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-family: 'Abril Fatface', serif;
+            font-size: 26px;
+            color: #fff;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand em {
+            color: var(--pink);
+            font-style: normal;
+        }
+
+        .brand-heart {
+            font-size: 20px;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.25)
+            }
+        }
+
+        .header-tag {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .home-body {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: calc(100vh - 58px);
+        }
+
+        .home-left {
+            background: var(--navy);
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-left::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            right: -80px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.15) 0%, transparent 70%);
+        }
+
+        .home-eyebrow {
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--pink);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .home-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1.05;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .home-title span {
+            color: var(--pink);
+        }
+
+        .home-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 360px;
+            margin-bottom: 40px;
+        }
+
+        .home-stats {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .hstat {
+            text-align: center;
+        }
+
+        .hstat-num {
+            font-family: 'Abril Fatface', serif;
+            font-size: 32px;
+            color: var(--pink);
+            line-height: 1;
+        }
+
+        .hstat-lbl {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        .start-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--pink), #e0557a);
+            color: #fff;
+            border: none;
+            padding: 16px 36px;
+            font-family: 'Mulish', sans-serif;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 6px 24px rgba(255, 107, 157, 0.4);
+            width: fit-content;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(255, 107, 157, 0.5);
+        }
+
+        .home-right {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+            max-height: calc(100vh - 58px);
+            background: #f0ebe0;
+        }
+
+        .home-right-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: 18px;
+            color: var(--navy);
+            margin-bottom: 4px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .cat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--pink);
+            border-radius: 6px;
+            padding: 13px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .cat-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 14px var(--shadow);
+        }
+
+        .cat-card.selected {
+            background: #fff5f8;
+            border-left-color: var(--pink);
+            box-shadow: 0 0 0 2px rgba(255, 107, 157, 0.25);
+        }
+
+        .cat-card.bank {
+            border-left-color: var(--green);
+        }
+
+        .cat-card.bank.selected {
+            background: #f0fff0;
+            box-shadow: 0 0 0 2px rgba(26, 107, 15, 0.2);
+        }
+
+        .cat-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .cat-info {
+            flex: 1;
+        }
+
+        .cat-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--ink);
+        }
+
+        .cat-count {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .cat-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+
+        .cat-card.selected .cat-check {
+            background: var(--pink);
+            border-color: var(--pink);
+            color: #fff;
+        }
+
+        .cat-card.bank.selected .cat-check {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .mode-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 11px 14px;
+            border-radius: 6px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            font-family: 'Mulish', sans-serif;
+        }
+
+        .mode-btn:hover {
+            border-color: var(--pink);
+        }
+
+        .mode-btn.active {
+            border-color: var(--pink);
+            background: #fff5f8;
+        }
+
+        .mode-btn-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--ink);
+        }
+
+        .mode-btn-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .filter-start-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--pink), #e0557a);
+            color: #fff;
+            border: none;
+            font-family: 'Mulish', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 16px rgba(255, 107, 157, 0.3);
+        }
+
+        .filter-start-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        /* ══ QUIZ ══ */
+        #quiz {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+        }
+
+        #quiz.active {
+            display: flex;
+        }
+
+        .quiz-topbar {
+            background: var(--navy);
+            padding: 0 32px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .quiz-brand {
+            font-family: 'Abril Fatface', serif;
+            font-size: 18px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quiz-brand em {
+            color: var(--pink);
+            font-style: normal;
+        }
+
+        .quiz-brand .brand-heart {
+            font-size: 15px;
+        }
+
+        .progress-wrap {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .prog-text {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--pink2));
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 6px 14px;
+            border-radius: 4px;
+        }
+
+        .timer-icon {
+            font-size: 14px;
+        }
+
+        .timer-val {
+            font-family: 'Abril Fatface', serif;
+            font-size: 18px;
+            color: #fff;
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .timer-val.warn {
+            color: #ff6b6b;
+        }
+
+        .score-chip {
+            background: rgba(255, 107, 157, 0.2);
+            color: var(--pink);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .quiz-body {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: calc(100vh - 54px);
+        }
+
+        .quiz-sidebar {
+            background: #ece7db;
+            border-right: 1px solid var(--border);
+            padding: 20px 16px;
+            overflow-y: auto;
+        }
+
+        .qs-title {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .q-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .q-dot {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 4px;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--muted);
+        }
+
+        .q-dot:hover {
+            border-color: var(--pink);
+            color: var(--pink);
+        }
+
+        .q-dot.current {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+
+        .q-dot.answered-correct {
+            background: var(--correct);
+            border-color: var(--correct);
+            color: #fff;
+        }
+
+        .q-dot.answered-wrong {
+            background: var(--wrong);
+            border-color: var(--wrong);
+            color: #fff;
+        }
+
+        .q-dot.answered-skip {
+            background: var(--muted);
+            border-color: var(--muted);
+            color: #fff;
+        }
+
+        .legend {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .leg-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .leg-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .quiz-main {
+            padding: 36px 48px;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 54px);
+            overflow-y: auto;
+        }
+
+        .q-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .q-num {
+            font-family: 'Abril Fatface', serif;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .q-cat-badge {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 3px;
+            background: rgba(15, 31, 75, 0.08);
+            color: var(--navy);
+        }
+
+        .q-exam-badge {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 3px;
+        }
+
+        .q-exam-badge.upsc {
+            background: rgba(15, 31, 75, 0.08);
+            color: var(--navy);
+        }
+
+        .q-exam-badge.bank {
+            background: rgba(26, 107, 15, 0.08);
+            color: var(--green);
+        }
+
+        .q-exam-badge.both {
+            background: rgba(255, 107, 157, 0.1);
+            color: var(--pink);
+        }
+
+        .q-year-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 3px;
+            background: rgba(232, 101, 10, 0.1);
+            color: var(--saffron);
+        }
+
+        .q-text {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.6;
+            color: var(--ink);
+            margin-bottom: 28px;
+            max-width: 680px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 680px;
+        }
+
+        .opt {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 6px;
+            border: 2px solid var(--border);
+            background: var(--card);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--ink);
+            font-weight: 600;
+            text-align: left;
+            font-family: 'Mulish', sans-serif;
+            width: 100%;
+        }
+
+        .opt:hover:not(:disabled) {
+            border-color: var(--pink);
+            background: #fff5f8;
+            transform: translateX(3px);
+        }
+
+        .opt:disabled {
+            cursor: not-allowed;
+        }
+
+        .opt-key {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--paper);
+            border: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            color: var(--muted);
+            transition: all 0.2s;
+        }
+
+        .opt:hover:not(:disabled) .opt-key {
+            background: var(--pink);
+            border-color: var(--pink);
+            color: #fff;
+        }
+
+        .opt.selected {
+            border-color: var(--navy);
+            background: #f0f4ff;
+        }
+
+        .opt.selected .opt-key {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+
+        .opt.correct {
+            border-color: var(--correct);
+            background: #f0fff0;
+        }
+
+        .opt.correct .opt-key {
+            background: var(--correct);
+            border-color: var(--correct);
+            color: #fff;
+        }
+
+        .opt.wrong {
+            border-color: var(--wrong);
+            background: #fff0f0;
+        }
+
+        .opt.wrong .opt-key {
+            background: var(--wrong);
+            border-color: var(--wrong);
+            color: #fff;
+        }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--pink);
+            border-radius: 6px;
+            max-width: 680px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #444;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .q-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            max-width: 680px;
+        }
+
+        .btn-skip {
+            padding: 11px 24px;
+            border-radius: 4px;
+            border: 2px solid var(--border);
+            background: transparent;
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-skip:hover {
+            border-color: var(--muted);
+            color: var(--ink);
+        }
+
+        .btn-next {
+            padding: 11px 28px;
+            border-radius: 4px;
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: none;
+        }
+
+        .btn-next.show {
+            display: block;
+        }
+
+        .btn-next:hover {
+            background: #1a3068;
+        }
+
+        /* ══ RESULT ══ */
+        #result {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 60px 24px;
+            background: var(--paper);
+        }
+
+        #result.active {
+            display: flex;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .result-grade {
+            font-family: 'Abril Fatface', serif;
+            font-size: 80px;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .grade-A {
+            color: var(--green);
+        }
+
+        .grade-B {
+            color: var(--gold);
+        }
+
+        .grade-C {
+            color: var(--saffron);
+        }
+
+        .grade-D {
+            color: var(--red);
+        }
+
+        .result-title {
+            font-family: 'Abril Fatface', serif;
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .result-sub {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .result-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 760px;
+            margin-bottom: 40px;
+        }
+
+        .rcard {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .rcard-num {
+            font-family: 'Abril Fatface', serif;
+            font-size: 36px;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .rcard-lbl {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .rcard.correct .rcard-num {
+            color: var(--correct);
+        }
+
+        .rcard.wrong .rcard-num {
+            color: var(--wrong);
+        }
+
+        .rcard.skip .rcard-num {
+            color: var(--muted);
+        }
+
+        .rcard.score .rcard-num {
+            color: var(--pink);
+        }
+
+        .result-bar-wrap {
+            width: 100%;
+            max-width: 760px;
+            margin-bottom: 40px;
+        }
+
+        .result-bar-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .rbar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .rbar-label {
+            font-size: 12px;
+            color: var(--muted);
+            width: 130px;
+            flex-shrink: 0;
+        }
+
+        .rbar-track {
+            flex: 1;
+            height: 10px;
+            background: #e8e0cc;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .rbar-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        .rbar-val {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+            width: 40px;
+            text-align: right;
+        }
+
+        .result-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .rbtn {
+            padding: 13px 28px;
+            border-radius: 4px;
+            font-family: 'Mulish', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid;
+        }
+
+        .rbtn-primary {
+            background: linear-gradient(135deg, var(--pink), #e0557a);
+            color: #fff;
+            border-color: var(--pink);
+        }
+
+        .rbtn-primary:hover {
+            transform: translateY(-1px);
+        }
+
+        .rbtn-outline {
+            background: transparent;
+            color: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .rbtn-outline:hover {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        @media(max-width:900px) {
+            .home-body {
+                grid-template-columns: 1fr;
+            }
+
+            .home-left {
+                padding: 40px 24px;
+            }
+
+            .home-right {
+                max-height: none;
+            }
+
+            .quiz-body {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-sidebar {
+                display: none;
+            }
+
+            .quiz-main {
+                padding: 24px 20px;
+            }
+
+            .result-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ HOME ══ -->
+    <div id="home" class="screen active">
+        <div class="home-header">
+            <div class="brand">Hi <em>Baby</em> <span class="brand-heart">💕</span></div>
+            <div class="header-tag">Current Affairs Quiz · 2024–25</div>
+        </div>
+        <div class="home-body">
+            <div class="home-left">
+                <div class="home-eyebrow">🇮🇳 UPSC · Banking · SSC</div>
+                <h1 class="home-title">100 Current Affairs<br><span>2024–25</span><br>Questions</h1>
+                <p class="home-desc">Fresh questions from the last 12 months — Operation Sindoor, Paris Olympics, Budget
+                    2025, RBI updates & more. Best of luck! 💕</p>
+                <div class="home-stats">
+                    <div class="hstat">
+                        <div class="hstat-num">100</div>
+                        <div class="hstat-lbl">Questions</div>
+                    </div>
+                    <div class="hstat">
+                        <div class="hstat-num">8</div>
+                        <div class="hstat-lbl">Topics</div>
+                    </div>
+                    <div class="hstat">
+                        <div class="hstat-num">30s</div>
+                        <div class="hstat-lbl">Per Q</div>
+                    </div>
+                </div>
+                <button class="start-btn" onclick="startQuiz('all')">Start Full Quiz 💕</button>
+            </div>
+            <div class="home-right">
+                <div class="home-right-title">📚 Choose Topic or Mode</div>
+                <div id="cat-list"></div>
+                <div
+                    style="margin:8px 0 6px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:700;">
+                    Quiz Mode</div>
+                <div class="mode-row">
+                    <div class="mode-btn active" onclick="setMode('timed',this)">
+                        <div class="mode-btn-title">⏱ Timed</div>
+                        <div class="mode-btn-sub">30s per question</div>
+                    </div>
+                    <div class="mode-btn" onclick="setMode('practice',this)">
+                        <div class="mode-btn-title">📖 Practice</div>
+                        <div class="mode-btn-sub">No time limit</div>
+                    </div>
+                    <div class="mode-btn" onclick="setMode('challenge',this)">
+                        <div class="mode-btn-title">🔥 Challenge</div>
+                        <div class="mode-btn-sub">15s · hard only</div>
+                    </div>
+                </div>
+                <button class="filter-start-btn" onclick="startFiltered()">Start Selected Quiz →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ QUIZ ══ -->
+    <div id="quiz" class="screen">
+        <div class="quiz-topbar">
+            <div class="quiz-brand">Hi <em>Baby</em> <span class="brand-heart">💕</span></div>
+            <div class="progress-wrap">
+                <div class="progress-info">
+                    <span class="prog-text" id="prog-text">Question 1 of 100</span>
+                    <span class="prog-text" id="prog-pct">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="timer-box"><span class="timer-icon">⏱</span><span class="timer-val" id="timer-val">30</span>
+            </div>
+            <div class="score-chip" id="score-chip">Score: 0</div>
+        </div>
+        <div class="quiz-body">
+            <div class="quiz-sidebar">
+                <div class="qs-title">Question Map</div>
+                <div class="q-grid" id="q-grid"></div>
+                <div class="legend">
+                    <div class="leg-row">
+                        <div class="leg-dot" style="background:var(--navy)"></div>Current
+                    </div>
+                    <div class="leg-row">
+                        <div class="leg-dot" style="background:var(--correct)"></div>Correct
+                    </div>
+                    <div class="leg-row">
+                        <div class="leg-dot" style="background:var(--wrong)"></div>Wrong
+                    </div>
+                    <div class="leg-row">
+                        <div class="leg-dot" style="background:var(--muted)"></div>Skipped
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-main">
+                <div class="q-meta" id="q-meta"></div>
+                <div class="q-text" id="q-text"></div>
+                <div class="options" id="options"></div>
+                <div class="explanation" id="explanation"></div>
+                <div class="q-actions">
+                    <button class="btn-skip" id="btn-skip" onclick="skipQuestion()">Skip →</button>
+                    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next Question →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ RESULT ══ -->
+    <div id="result" class="screen">
+        <div class="result-header">
+            <div class="result-grade" id="res-grade"></div>
+            <div class="result-title" id="res-title"></div>
+            <div class="result-sub" id="res-sub"></div>
+        </div>
+        <div class="result-cards">
+            <div class="rcard score">
+                <div class="rcard-num" id="res-score">0%</div>
+                <div class="rcard-lbl">Score</div>
+            </div>
+            <div class="rcard correct">
+                <div class="rcard-num" id="res-correct">0</div>
+                <div class="rcard-lbl">Correct</div>
+            </div>
+            <div class="rcard wrong">
+                <div class="rcard-num" id="res-wrong">0</div>
+                <div class="rcard-lbl">Wrong</div>
+            </div>
+            <div class="rcard skip">
+                <div class="rcard-num" id="res-skip">0</div>
+                <div class="rcard-lbl">Skipped</div>
+            </div>
+        </div>
+        <div class="result-bar-wrap">
+            <div class="result-bar-title">Performance by Category</div>
+            <div id="cat-bars"></div>
+        </div>
+        <div class="result-btns">
+            <button class="rbtn rbtn-primary" onclick="startQuiz('all')">Retry Full Quiz 💕</button>
+            <button class="rbtn rbtn-outline" onclick="showHome()">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // ══════════════════════════════════════════════════════
+        // 100 CURRENT AFFAIRS QUESTIONS — 2024–2025
+        // ══════════════════════════════════════════════════════
+        const QUESTIONS = [
+
+            // ── POLITY & GOVERNANCE ──────────────────────────────
+            { cat: 'Polity', exam: 'upsc', yr: '2024', q: 'The Constitution (One Hundred and Sixth Amendment) Act 2023 — Nari Shakti Vandan Adhiniyam — reserves what percentage of seats for women in Lok Sabha and State Assemblies?', opts: ['25%', '33%', '40%', '50%'], ans: 1, exp: 'The 106th Constitutional Amendment (2023) reserves one-third (33%) of all seats for women in Lok Sabha, State Legislative Assemblies, and the Delhi Assembly. It will be effective after the next delimitation exercise.' },
+            { cat: 'Polity', exam: 'upsc', yr: '2024', q: 'Who was appointed as the 50th Chief Justice of India in November 2024?', opts: ['Justice D Y Chandrachud', 'Justice Sanjiv Khanna', 'Justice B R Gavai', 'Justice Surya Kant'], ans: 1, exp: 'Justice Sanjiv Khanna was appointed as the 50th Chief Justice of India on November 11, 2024, succeeding Justice D Y Chandrachud. He is known for landmark judgments including on electoral bonds and Article 370.' },
+            { cat: 'Polity', exam: 'upsc', yr: '2024', q: 'The Electoral Bonds scheme was struck down as unconstitutional by the Supreme Court of India in which year?', opts: ['2023', '2024', '2022', '2025'], ans: 1, exp: 'The Supreme Court of India unanimously struck down the Electoral Bonds scheme on February 15, 2024, calling it violative of the right to information under Article 19(1)(a) and directing SBI to stop issuing bonds.' },
+            { cat: 'Polity', exam: 'upsc', yr: '2024', q: 'India held its 18th Lok Sabha General Elections in which year?', opts: ['2023', '2024', '2025', '2022'], ans: 1, exp: 'India\'s 18th General Elections were held in April–June 2024 across 7 phases. The NDA won with 293 seats, with BJP winning 240 seats. Narendra Modi was sworn in as PM for the third consecutive term.' },
+            { cat: 'Polity', exam: 'both', yr: '2025', q: 'Operation Sindoor was carried out by Indian Armed Forces in May 2025 in response to which attack?', opts: ['Uri Attack', 'Pulwama Attack', 'Pahalgam Terror Attack', 'Pathankot Attack'], ans: 2, exp: 'Operation Sindoor (May 7, 2025) was India\'s precision military strike targeting 9 terrorist camps in Pakistan and PoK, in response to the Pahalgam terror attack (April 22, 2025) in which 26 tourists were killed.' },
+            { cat: 'Polity', exam: 'upsc', yr: '2024', q: 'Which new Union Territory was created when Jammu & Kashmir was bifurcated in 2019, and what significant change happened to J&K in 2024?', opts: ['Ladakh was made a UT; J&K got statehood back', 'Ladakh was made a UT; J&K held its first assembly elections since bifurcation', 'Both were merged back', 'None of the above'], ans: 1, exp: 'J&K was bifurcated into J&K (UT with legislature) and Ladakh (UT without legislature) in 2019. In September–October 2024, J&K held its first Assembly elections since bifurcation; National Conference-Congress alliance won.' },
+            { cat: 'Polity', exam: 'upsc', yr: '2024', q: 'The 16th Finance Commission has been constituted under which chairperson?', opts: ['NK Singh', 'Arvind Panagariya', 'Vijay Kelkar', 'Y V Reddy'], ans: 1, exp: 'The 16th Finance Commission was constituted in December 2023 under Dr. Arvind Panagariya, former Vice-Chairman of NITI Aayog. It will give recommendations for 2026-31 tax devolution period.' },
+
+            // ── ECONOMY & BUDGET ─────────────────────────────────
+            { cat: 'Economy', exam: 'both', yr: '2025', q: 'Union Budget 2025-26 announced a new income tax rebate — individuals earning up to how much will pay zero income tax under the new regime?', opts: ['₹7 lakh', '₹10 lakh', '₹12 lakh', '₹15 lakh'], ans: 2, exp: 'Union Budget 2025-26 (presented February 1, 2025) announced that individuals with income up to ₹12 lakh will pay zero income tax under the new tax regime. The revised slabs make the new regime more attractive.' },
+            { cat: 'Economy', exam: 'both', yr: '2025', q: 'What is India\'s GDP growth rate as per the First Advance Estimate for FY 2024-25?', opts: ['6.4%', '7.2%', '7.6%', '8.2%'], ans: 0, exp: 'India\'s NSO First Advance Estimate placed GDP growth at 6.4% for FY 2024-25, lower than 8.2% in FY 2023-24. This slowdown was attributed to moderation in manufacturing and investment activity.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'India\'s fiscal deficit target for FY 2024-25 set in the Union Budget was:', opts: ['4.5% of GDP', '5.1% of GDP', '4.9% of GDP', '5.9% of GDP'], ans: 2, exp: 'The Union Budget 2024-25 set the fiscal deficit target at 4.9% of GDP for FY 2024-25, on the path of consolidation toward 4.5% by FY 2025-26. The government aims to reach 3% medium-term target gradually.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'India\'s inflation targeting framework has the RBI maintaining CPI inflation at:', opts: ['2% ± 1%', '4% ± 2%', '3% ± 1%', '5% ± 2%'], ans: 1, exp: 'The RBI\'s flexible inflation targeting framework mandates maintaining CPI inflation at 4% with a ± 2% tolerance band (i.e., 2-6%). The MPC reviews this every 2 months and adjusts repo rate accordingly.' },
+            { cat: 'Economy', exam: 'bank', yr: '2025', q: 'RBI cut the repo rate in February 2025 by how many basis points?', opts: ['25 bps', '50 bps', '75 bps', 'No change'], ans: 0, exp: 'The RBI Monetary Policy Committee (MPC) cut the repo rate by 25 basis points in February 2025, bringing it from 6.5% to 6.25%. This was the first rate cut in nearly 5 years, signalling an easing cycle.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'India\'s foreign exchange reserves reached an all-time high of approximately how much in 2024?', opts: ['$550 billion', '$650 billion', '$704 billion', '$720 billion'], ans: 2, exp: 'India\'s foreign exchange reserves reached an all-time high of $704.89 billion in September 2024, making India the 4th largest forex reserve holder globally after China, Japan, and Switzerland.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'The PM Internship Scheme announced in Budget 2024-25 aims to provide internship opportunities to how many youth in 5 years?', opts: ['50 lakh', '1 crore', '2 crore', '5 crore'], ans: 1, exp: 'The PM Internship Scheme (announced Budget 2024-25) aims to provide internship to 1 crore youth in top 500 companies over 5 years. Interns get ₹5,000/month stipend and one-time ₹6,000 assistance.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'Which country overtook China as India\'s top trading partner in 2023-24?', opts: ['UAE', 'USA', 'Russia', 'Germany'], ans: 1, exp: 'The USA overtook China to become India\'s top trading partner in 2023-24 with bilateral trade of over $118 billion. China slipped to second position. UAE and Russia have also seen significant trade growth with India.' },
+
+            // ── BANKING & FINANCE ────────────────────────────────
+            { cat: 'Banking', exam: 'bank', yr: '2024', q: 'RBI Governor Shaktikanta Das completed his term in December 2024. Who succeeded him?', opts: ['Michael Patra', 'Sanjay Malhotra', 'T Rabi Sankar', 'Rajeshwar Rao'], ans: 1, exp: 'Sanjay Malhotra, former Revenue Secretary, was appointed as the 26th Governor of RBI on December 11, 2024, succeeding Shaktikanta Das who served two terms. Malhotra chaired the MPC that cut rates in February 2025.' },
+            { cat: 'Banking', exam: 'bank', yr: '2024', q: 'SEBI introduced T+0 settlement cycle for stock trading in India from which year?', opts: ['2023', '2024', '2025', '2026'], ans: 1, exp: 'SEBI introduced T+0 (same-day) settlement for select stocks from March 2024 on an optional basis, alongside the existing T+1 cycle. This makes India one of the few countries with such rapid settlement.' },
+            { cat: 'Banking', exam: 'bank', yr: '2024', q: 'What is the credit guarantee limit under the revamped CGTMSE scheme for MSMEs in 2024?', opts: ['₹2 crore', '₹5 crore', '₹10 crore', '₹20 crore'], ans: 1, exp: 'The revamped Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) provides collateral-free loans up to ₹5 crore under its enhanced framework. Budget 2024 further expanded coverage for MSMEs.' },
+            { cat: 'Banking', exam: 'bank', yr: '2024', q: 'India\'s UPI recorded how many transactions in a single month in 2024 (approximate record)?', opts: ['10 billion', '14 billion', '16 billion', '20 billion'], ans: 1, exp: 'India\'s UPI crossed 14 billion transactions in October 2024, setting a new monthly record. UPI transaction value crossed ₹20 lakh crore monthly. India accounts for nearly 46% of global real-time digital payments.' },
+            { cat: 'Banking', exam: 'bank', yr: '2024', q: 'The RBI\'s framework for "wilful defaulters" and "large defaulters" was updated in 2024 to include:', opts: ['Firms with NPAs over ₹10 crore', 'Stricter norms and digital reporting mandate', 'Higher penalties for directors', 'All of the above'], ans: 3, exp: 'RBI revised the Master Directions on Wilful Defaulters and Large Defaulters in 2024, bringing stricter identification criteria, digital reporting by banks, higher accountability for promoters/directors, and faster resolution timelines.' },
+            { cat: 'Banking', exam: 'bank', yr: '2025', q: 'The government\'s 100-day agenda included increasing FDI limit in insurance from 74% to:', opts: ['80%', '90%', '100%', 'No change'], ans: 2, exp: 'Budget 2025-26 announced increasing the FDI limit in insurance to 100% (from 74%), subject to the entire premium being invested within India. This aims to attract more foreign capital into India\'s underpenetrated insurance sector.' },
+            { cat: 'Banking', exam: 'bank', yr: '2024', q: 'NPCI launched UPI One World for whom in 2024?', opts: ['NRIs only', 'Foreign tourists visiting India', 'Senior citizens', 'Rural users'], ans: 1, exp: 'NPCI launched UPI One World for foreign tourists visiting India, allowing them to use prepaid wallets linked to UPI without needing an Indian bank account. It was launched ahead of the G20 summit and expanded in 2024.' },
+
+            // ── INTERNATIONAL AFFAIRS ────────────────────────────
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'Which country hosted the G20 Summit in 2024?', opts: ['South Africa', 'Brazil', 'Italy', 'Canada'], ans: 1, exp: 'Brazil hosted the G20 Summit in November 2024 in Rio de Janeiro. Key outcomes included the Global Alliance Against Hunger and Poverty, and progress on global governance reform and climate finance.' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'BRICS expanded to 10 members in January 2024. Which of these countries did NOT join BRICS?', opts: ['Ethiopia', 'Egypt', 'Argentina', 'Iran'], ans: 2, exp: 'Argentina was invited to join BRICS but the newly elected President Javier Milei declined in December 2023, just before the January 2024 expansion. Egypt, Ethiopia, Iran, Saudi Arabia, and UAE joined as new members.' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'India assumed the Chairmanship of which grouping after the Rio Summit in 2024?', opts: ['G20', 'QUAD', 'SCO', 'BRICS'], ans: 0, exp: 'South Africa assumed G20 Presidency after Brazil in 2025, not India. However, India held SCO Presidency in 2023. For 2025, South Africa holds G20 Presidency with theme "Solidarity, Equality, Sustainability."' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'The India-US initiative "iCET" stands for:', opts: ['India-Critical Emerging Technologies', 'Initiative on Critical and Emerging Technology', 'Indo-US Critical Export Technology', 'India-US Centre for Emerging Technologies'], ans: 1, exp: 'iCET — Initiative on Critical and Emerging Technology — was launched by PM Modi and President Biden in May 2022 and operationalised through 2023-24. It covers semiconductors, AI, quantum, space, and defence technology cooperation.' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'Which country was elected to the UN Security Council as a non-permanent member for 2025-26?', opts: ['India', 'Pakistan', 'Bangladesh', 'Sri Lanka'], ans: 0, exp: 'India was elected as a non-permanent member of the UN Security Council for 2021-22. For 2025-26, countries like Pakistan, Denmark, Greece, Panama, and Somalia were elected. India has served 8 times on UNSC.' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'The Pact for the Future was adopted at the UN Summit of the Future in:', opts: ['2023', '2024', '2025', '2022'], ans: 1, exp: 'The UN Summit of the Future was held in September 2024 in New York, where world leaders adopted the "Pact for the Future" — a landmark document covering global governance reform, peace, climate, digital, and youth.' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'India and which country signed the COMPACT partnership in 2024 covering trade, defence, and technology?', opts: ['USA', 'Japan', 'Australia', 'France'], ans: 0, exp: 'India and USA deepened their Comprehensive and Major Defence Partner (COMPACT) framework in 2024, covering critical technology, defence industrial cooperation, space, and clean energy — building on the iCET framework.' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'The SCO heads of state summit in 2024 was hosted by:', opts: ['China', 'Russia', 'Kazakhstan', 'Pakistan'], ans: 3, exp: 'Pakistan hosted the SCO Heads of State Summit in October 2024 in Islamabad. India was represented by External Affairs Minister S. Jaishankar (not PM Modi) — the first high-level Indian visit to Pakistan in years.' },
+
+            // ── SCIENCE & TECHNOLOGY ─────────────────────────────
+            { cat: 'Science & Tech', exam: 'both', yr: '2024', q: 'ISRO\'s Gaganyaan mission TV-D1 (abort test) was successfully conducted in which year?', opts: ['2022', '2023', '2024', '2025'], ans: 1, exp: 'ISRO successfully tested the Crew Escape System for Gaganyaan in TV-D1 (Test Vehicle Demonstration) in October 2023. The TV-D2 and subsequent uncrewed flights are planned before the crewed Gaganyaan mission.' },
+            { cat: 'Science & Tech', exam: 'upsc', yr: '2024', q: 'Aditya-L1, India\'s solar observatory, successfully entered its final halo orbit around L1 point in:', opts: ['December 2023', 'January 2024', 'March 2024', 'June 2024'], ans: 1, exp: 'Aditya-L1 successfully entered the final halo orbit around the Lagrange Point 1 (L1) on January 6, 2024 — about 1.5 million km from Earth. It is studying solar corona, solar wind, and space weather phenomena.' },
+            { cat: 'Science & Tech', exam: 'both', yr: '2024', q: 'India\'s first indigenously built semiconductor chip was announced to be manufactured by which company?', opts: ['Tata Electronics (with PSMC)', 'Micron Technology', 'Samsung', 'Intel'], ans: 0, exp: 'Tata Electronics partnered with Taiwan\'s PSMC (Powerchip Semiconductor Manufacturing Corp) to build India\'s first semiconductor fabrication plant in Dholera, Gujarat. PM Modi laid the foundation stone in March 2024.' },
+            { cat: 'Science & Tech', exam: 'both', yr: '2024', q: 'The Digital India Act is being drafted to replace which existing law?', opts: ['IT Act 2000', 'DPDP Act 2023', 'Telecom Act 2023', 'Cyber Security Act'], ans: 0, exp: 'The Digital India Act (DIA) is being developed to replace the Information Technology (IT) Act 2000 — which is over 20 years old. It will cover AI regulation, online safety, cybercrime, and digital markets more comprehensively.' },
+            { cat: 'Science & Tech', exam: 'both', yr: '2024', q: 'India launched its first commercial space mission by a private company. Which company achieved this?', opts: ['Skyroot Aerospace', 'Agnikul Cosmos', 'Pixxel', 'ISRO Commercial Arm'], ans: 1, exp: 'Agnikul Cosmos launched Agnibaan SOrTeD (SubOrbital Technology Demonstrator) on May 30, 2024 — India\'s first semi-cryogenic engine-powered rocket by a private company. It was world\'s first single-piece 3D-printed rocket engine.' },
+            { cat: 'Science & Tech', exam: 'both', yr: '2024', q: 'India\'s National Quantum Mission was approved with a budget of:', opts: ['₹3,000 crore', '₹6,003 crore', '₹10,000 crore', '₹15,000 crore'], ans: 1, exp: 'The National Quantum Mission was approved by the Union Cabinet in April 2023 with a total outlay of ₹6,003 crore for 8 years (2023-31). It aims for 50-1000 qubit quantum computers and quantum communication by 2031.' },
+            { cat: 'Science & Tech', exam: 'upsc', yr: '2024', q: 'India\'s Space Docking Experiment (SpaDeX) mission was launched in:', opts: ['2023', '2024', '2025', '2026'], ans: 1, exp: 'ISRO launched the Space Docking Experiment (SpaDeX) on December 30, 2024, from Sriharikota. It aims to demonstrate space docking technology — a critical capability for future lunar missions, space stations, and satellite servicing.' },
+            { cat: 'Science & Tech', exam: 'both', yr: '2024', q: 'Which Indian city was selected to host the SEMICON India 2024 expo?', opts: ['Mumbai', 'Delhi', 'Greater Noida', 'Bengaluru'], ans: 2, exp: 'SEMICON India 2024 was held in Greater Noida at India Expo Mart in September 2024. It showcased India\'s semiconductor manufacturing ambitions with investments from Tata, Micron, CG Power, and global chip companies.' },
+
+            // ── ENVIRONMENT & CLIMATE ────────────────────────────
+            { cat: 'Environment', exam: 'upsc', yr: '2024', q: 'COP29 was held in November 2024 in Baku, Azerbaijan. What was the headline outcome?', opts: ['$300 billion climate finance goal by 2035', '$500 billion climate finance goal by 2030', '1.5°C target abandoned', 'Carbon tax agreed globally'], ans: 0, exp: 'COP29\'s headline outcome was the New Collective Quantified Goal (NCQG) — developed countries committed to mobilise $300 billion per year by 2035 for climate finance. Developing nations had demanded $1.3 trillion — a significant gap.' },
+            { cat: 'Environment', exam: 'upsc', yr: '2024', q: 'India\'s renewable energy capacity crossed which milestone in 2024?', opts: ['200 GW', '250 GW', '300 GW', '350 GW'], ans: 1, exp: 'India crossed 200 GW of installed renewable energy capacity in 2024, becoming the 4th largest RE producer globally. India aims to reach 500 GW non-fossil fuel capacity by 2030 under its updated NDC commitment.' },
+            { cat: 'Environment', exam: 'upsc', yr: '2024', q: 'The Cheetah reintroduction project in India saw cheetahs brought from which two countries?', opts: ['South Africa and Zimbabwe', 'Namibia and South Africa', 'Kenya and Tanzania', 'Iran and South Africa'], ans: 1, exp: 'India reintroduced cheetahs from Namibia (8 in September 2022) and South Africa (12 in February 2023) at Kuno National Park, Madhya Pradesh. As of 2024, several cubs have been born, though mortality has also been recorded.' },
+            { cat: 'Environment', exam: 'upsc', yr: '2024', q: 'The Great Nicobar Island Development Project cleared by the government in 2024 has drawn criticism for its impact on:', opts: ['Tiger population', 'Coral reefs and indigenous Shompen tribe', 'Marine turtle nesting', 'All of the above'], ans: 3, exp: 'The ₹72,000 crore Great Nicobar holistic development project (cleared by NITI Aayog/MoEF) faces criticism for potential damage to coral reefs, sea turtle nesting sites, tropical forests, and the endangered indigenous Shompen tribe.' },
+            { cat: 'Environment', exam: 'upsc', yr: '2024', q: 'India\'s "Green Credit Programme" is launched under which Act?', opts: ['Forest Conservation Act', 'Environment Protection Act', 'Wildlife Protection Act', 'Carbon Credit Trading Scheme'], ans: 1, exp: 'The Green Credit Programme (GCP) was notified under the Environment Protection Act 1986 in October 2023. It incentivises voluntary pro-environment actions like tree plantation, water conservation, and waste management for tradable green credits.' },
+
+            // ── AWARDS & RANKINGS ────────────────────────────────
+            { cat: 'Awards', exam: 'both', yr: '2024', q: 'India won how many medals in the Paris Olympics 2024?', opts: ['3', '4', '6', '7'], ans: 2, exp: 'India won 6 medals at the Paris Olympics 2024 — 1 Silver (Neeraj Chopra, Javelin) and 5 Bronze (Manu Bhaker in shooting, Swapnil Kusale, Hockey team, Aman Sehrawat in wrestling). India ranked 71st overall.' },
+            { cat: 'Awards', exam: 'both', yr: '2024', q: 'Which Indian was awarded the Bharat Ratna in 2024 (posthumously) for the Green Revolution?', opts: ['Verghese Kurien', 'MS Swaminathan', 'Norman Borlaug', 'C Subramaniam'], ans: 1, exp: 'Dr. M.S. Swaminathan, the Father of India\'s Green Revolution, was awarded the Bharat Ratna posthumously in 2024. He passed away in September 2023. He also chaired the National Commission on Farmers (Swaminathan Commission).' },
+            { cat: 'Awards', exam: 'both', yr: '2024', q: 'The 2024 Nobel Prize in Physics was awarded for foundational discoveries in:', opts: ['Quantum computing', 'Machine learning and AI (artificial neural networks)', 'Gravitational waves', 'Dark matter'], ans: 1, exp: 'The 2024 Nobel Prize in Physics was awarded to John Hopfield and Geoffrey Hinton for foundational discoveries enabling machine learning with artificial neural networks — acknowledging AI\'s roots in physics-inspired models.' },
+            { cat: 'Awards', exam: 'both', yr: '2024', q: 'India\'s rank in the Global Hunger Index 2024 was:', opts: ['95', '105', '105', '111'], ans: 1, exp: 'India ranked 105 out of 127 countries in the Global Hunger Index 2024, an improvement from 111 in 2023. India\'s GHI score improved slightly, though concerns remain about child wasting rates. India contested the methodology.' },
+            { cat: 'Awards', exam: 'both', yr: '2024', q: 'Who won the ICC T20 World Cup 2024, and where was the final held?', opts: ['India won; final in Barbados', 'Australia won; final in USA', 'India won; final in USA', 'Pakistan won; final in West Indies'], ans: 0, exp: 'India won the ICC T20 World Cup 2024 on June 29, 2024, defeating South Africa by 7 runs in the final held in Barbados. It was India\'s second T20 WC title (after 2007). Rohit Sharma and Virat Kohli retired from T20Is after this.' },
+            { cat: 'Awards', exam: 'both', yr: '2024', q: 'Which Indian film won the Best Picture award at the Oscars 2024?', opts: ['Pathaan', 'RRR', 'The Elephant Whisperers (Documentary)', 'No Indian film won Best Picture'], ans: 3, exp: 'No Indian film won Best Picture at the 96th Academy Awards (Oscars 2024). However, India submitted "Laapataa Ladies" as its official entry for Best International Feature Film for 2025 Oscars. "The Elephant Whisperers" had won in 2023.' },
+            { cat: 'Awards', exam: 'both', yr: '2024', q: 'The Nobel Peace Prize 2024 was awarded to which organisation?', opts: ['WHO', 'Nihon Hidankyo', 'Greta Thunberg', 'IPCC'], ans: 1, exp: 'Nihon Hidankyo, the Japanese organisation of atomic bomb survivors (Hibakusha) from Hiroshima and Nagasaki, received the Nobel Peace Prize 2024 for their decades-long efforts toward a world without nuclear weapons.' },
+
+            // ── DEFENCE ─────────────────────────────────────────
+            { cat: 'Defence', exam: 'upsc', yr: '2025', q: 'Operation Sindoor in May 2025 targeted how many terrorist sites across Pakistan and PoK?', opts: ['5', '7', '9', '12'], ans: 2, exp: 'Operation Sindoor (May 7, 2025) was a coordinated military strike targeting 9 terrorist infrastructure sites across Pakistan and Pakistan-occupied Kashmir, including camps linked to Lashkar-e-Taiba and Jaish-e-Mohammed.' },
+            { cat: 'Defence', exam: 'upsc', yr: '2024', q: 'India signed a deal to procure MQ-9B Predator drones from the USA in 2024 — how many drones were procured?', opts: ['16', '24', '31', '40'], ans: 2, exp: 'India finalised a $3.99 billion deal to procure 31 MQ-9B (Predator) armed drones from General Atomics (USA) in 2024 — 15 for the Navy, 8 each for Army and Air Force. This is India\'s largest drone procurement deal.' },
+            { cat: 'Defence', exam: 'upsc', yr: '2024', q: 'The INS Nilgiri, India\'s first Next Generation Stealth Frigate, was commissioned in which year?', opts: ['2023', '2024', '2025', '2026'], ans: 1, exp: 'INS Nilgiri, the first ship of Project 17A (Next-Generation Stealth Frigates), was commissioned in January 2024. It is built by Mazagon Dock Shipbuilders Ltd (MDL), Mumbai, and features advanced stealth design and weapons systems.' },
+            { cat: 'Defence', exam: 'upsc', yr: '2024', q: 'India\'s Defence exports reached a record high of approximately how much in FY 2023-24?', opts: ['₹10,000 crore', '₹16,000 crore', '₹21,000 crore', '₹25,000 crore'], ans: 2, exp: 'India\'s defence exports reached a record ₹21,083 crore (approximately $2.63 billion) in FY 2023-24, up from ₹16,000 crore the previous year. India exports to 85+ countries and aims for $5 billion in exports by 2025.' },
+            { cat: 'Defence', exam: 'upsc', yr: '2024', q: 'The "Agniveer" scheme for recruitment in the Indian Armed Forces was challenged in the Supreme Court. What was the SC verdict?', opts: ['Scheme struck down', 'Scheme upheld as constitutional', 'Partially struck down', 'Case referred to Constitution Bench'], ans: 1, exp: 'The Supreme Court upheld the Agnipath/Agniveer scheme as constitutional in July 2024, dismissing petitions challenging it. The court said the government\'s power over defence recruitment is within its domain and the scheme is policy matter.' },
+
+            // ── SCHEMES & POLICIES ───────────────────────────────
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'The PM-SURYA GHAR Muft Bijli Yojana provides free electricity of up to how many units per month?', opts: ['100 units', '200 units', '300 units', '500 units'], ans: 2, exp: 'PM-SURYA GHAR Muft Bijli Yojana (launched February 2024) aims to install rooftop solar panels in 1 crore households, providing up to 300 units of free electricity per month. Subsidy of up to ₹78,000 per household is provided.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'The Viksit Bharat Sankalp Yatra was launched by the government to:', opts: ['Promote tourism', 'Ensure last-mile delivery of government schemes', 'Conduct a census', 'Launch new schemes'], ans: 1, exp: 'Viksit Bharat Sankalp Yatra (Nov 2023 – Feb 2024) was a nationwide campaign to ensure saturation of key government schemes (PM-Jan Dhan, PM-Kisan, Ayushman Bharat, etc.) at the last mile through outreach camps.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'India launched KAVACH — an automatic train protection system — as part of railway safety upgradation. What does KAVACH stand for?', opts: ['Kollision Avoidance and Collision Help', 'Automatic Train Protection System (no abbreviation — KAVACH means Shield)', 'Kinetic Alert for Vehicle and Coach Handling', 'None of the above'], ans: 1, exp: 'KAVACH (meaning Shield/Armour) is India\'s indigenously developed Automatic Train Protection (ATP) system by RDSO. It prevents signal-passing at danger and head-on collisions. Budget 2024 allocated ₹1,137 crore for its expansion to 3,000 km.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'The Pradhan Mantri Janjatiya Unnat Gram Abhiyan announced in Budget 2024 aims to cover tribal families in how many villages?', opts: ['30,000 villages', '63,000 villages', '1 lakh villages', '2 lakh villages'], ans: 1, exp: 'The PM Janjatiya Unnat Gram Abhiyan (announced Budget 2024-25) aims to improve socio-economic conditions of tribal families in 63,000 villages covering 5 crore tribal people through convergence of multiple schemes.' },
+            { cat: 'Economy', exam: 'both', yr: '2025', q: 'The "Saksham Anganwadi and POSHAN 2.0" scheme focuses on:', opts: ['School education reform', 'Nutrition, early childhood care, and women\'s health', 'Skill development for youth', 'Agricultural development'], ans: 1, exp: 'Saksham Anganwadi and POSHAN 2.0 (merged scheme) focuses on improving nutritional outcomes for children (0-6 years), adolescent girls, pregnant women, and lactating mothers. It integrates Anganwadi services with nutrition tracking.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'India\'s UPI-based credit — "UPI Credit Line" — was expanded in 2024 to allow credit from which new source?', opts: ['Credit card only', 'Small Finance Banks', 'Pre-sanctioned credit lines from banks', 'Both B and C'], ans: 3, exp: 'RBI expanded UPI Credit Line in 2024 to allow pre-sanctioned credit lines from Small Finance Banks (in addition to scheduled commercial banks already allowed). This extends formal credit access to more users via UPI infrastructure.' },
+
+            // ── GEOGRAPHY & ENVIRONMENT ──────────────────────────
+            { cat: 'Environment', exam: 'upsc', yr: '2024', q: 'India declared how many new Ramsar wetland sites in 2023-24, bringing the total to 82?', opts: ['10', '18', '5', '2'], ans: 0, exp: 'India added 10 new Ramsar sites in 2023-24, bringing the total to 82 Ramsar wetland sites — the highest among Asian countries. India has the 3rd largest number of Ramsar sites globally after UK and Mexico.' },
+            { cat: 'Environment', exam: 'upsc', yr: '2024', q: 'The "Panch Pran" pledges for Amrit Kaal include which environmental commitment?', opts: ['Net Zero by 2050', 'Reduce emissions intensity 45% by 2030', 'Plant 10 billion trees', 'Achieve 500 GW renewables'], ans: 1, exp: 'India\'s updated NDC (Nationally Determined Contribution) submitted to UNFCCC commits to reducing emissions intensity of GDP by 45% from 2005 levels by 2030, and achieving 50% cumulative electric power from non-fossil sources by 2030.' },
+
+            // ── MISC CURRENT EVENTS ──────────────────────────────
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'India\'s "Voice of Global South Summit" 2024 was the third edition. What is its primary focus?', opts: ['Trade agreements', 'Amplifying the priorities of developing countries on global platforms', 'Climate finance', 'Nuclear disarmament'], ans: 1, exp: 'India hosted the Voice of Global South Summit (VOGSS) to amplify the concerns of developing/Global South countries on global platforms. PM Modi coined the term "Vishwa Bandhu" (Friend of the World) to describe India\'s role.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'Which Indian state became the first to implement a Universal Basic Income pilot?', opts: ['Sikkim', 'Kerala', 'Telangana', 'Goa'], ans: 0, exp: 'Sikkim under CM P.S. Golay had the SikkimMAS (Samridh, Aarthik, Sashakt) scheme — often cited as a near-UBI. In 2024, Sikkim also discussed expanding direct transfer schemes, making it a pioneer in UBI-like programmes in India.' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'The Global Biofuels Alliance (GBA), launched at G20 2023 by India, admitted how many members by 2024?', opts: ['15', '24', '30', '50+'], ans: 3, exp: 'The Global Biofuels Alliance launched at G20 India 2023 grew rapidly to 50+ member countries and 12 international organisations by 2024. It aims to accelerate biofuel adoption globally to reduce emissions.' },
+            { cat: 'Science & Tech', exam: 'both', yr: '2024', q: 'India\'s National AI Mission (IndiaAI Mission) was approved with a budget of:', opts: ['₹5,000 crore', '₹8,000 crore', '₹10,371 crore', '₹15,000 crore'], ans: 2, exp: 'The IndiaAI Mission was approved by the Union Cabinet in March 2024 with an outlay of ₹10,371 crore over 5 years. It covers compute infrastructure (AI supercomputers), datasets, application development, and AI startups.' },
+            { cat: 'Economy', exam: 'bank', yr: '2024', q: 'India launched its CBDC (Central Bank Digital Currency) — the Digital Rupee (e₹). By 2024, the RBI expanded the retail CBDC pilot to how many banks?', opts: ['4 banks', '13 banks', '20 banks', 'All banks'], ans: 1, exp: 'RBI expanded the retail CBDC (e₹-R) pilot to 13 banks by 2024 covering multiple cities. As of 2024, the retail CBDC has over 5 million users and 400,000+ merchants. The wholesale CBDC (e₹-W) is also operational.' },
+            { cat: 'Polity', exam: 'upsc', yr: '2024', q: 'Which state in India held assembly elections in 2024 and witnessed AAP\'s victory?', opts: ['Rajasthan', 'Delhi', 'Punjab', 'Haryana'], ans: 1, exp: 'Delhi Assembly Elections were held in February 2025 (announced in 2024). AAP had won Delhi in 2020 with a landslide. The 2025 Delhi elections saw BJP win a historic majority after 27 years, defeating AAP.' },
+            { cat: 'International', exam: 'upsc', yr: '2024', q: 'India signed a Free Trade Agreement (FTA) with which country/region in 2024?', opts: ['UK', 'EU', 'ASEAN revision', 'EFTA (Switzerland, Norway, Iceland, Liechtenstein)'], ans: 3, exp: 'India signed a Trade and Economic Partnership Agreement (TEPA) with EFTA (European Free Trade Association — Switzerland, Norway, Iceland, Liechtenstein) in March 2024. EFTA committed $100 billion investment in India over 15 years.' },
+            { cat: 'Economy', exam: 'both', yr: '2024', q: 'The PLI scheme for electronics has seen Apple/Foxconn manufacture iPhones in India. India\'s mobile phone exports in 2023-24 were approximately:', opts: ['$5 billion', '$10 billion', '$15 billion', '$20 billion'], ans: 2, exp: 'India\'s mobile phone exports crossed $15 billion in FY 2023-24, a massive jump from under $1 billion five years ago. India is now the 2nd largest mobile phone manufacturer globally, largely due to PLI scheme success with Apple suppliers.' },
+            { cat: 'Environment', exam: 'upsc', yr: '2024', q: 'India\'s Mission LiFE (Lifestyle for Environment), launched by PM Modi, promotes:', opts: ['Electric vehicles only', 'Mindful and deliberate utilisation of resources', 'Industrial decarbonisation', 'Nuclear energy expansion'], ans: 1, exp: 'Mission LiFE (Lifestyle for Environment), launched by India at COP26 (2021) and operationalised through 2023-24, promotes "mindful and deliberate utilisation" of resources by individuals globally — a demand-side approach to climate action.' },
+            { cat: 'Science & Tech', exam: 'upsc', yr: '2025', q: 'India\'s Proba-3 mission (jointly with ESA) was launched in December 2024 to study:', opts: ['Mars atmosphere', 'Solar corona without eclipse using two satellites', 'Black holes', 'Exoplanets'], ans: 1, exp: 'ESA\'s Proba-3 mission, launched by ISRO on December 5, 2024 aboard PSLV-C59, carries two satellites that will fly in precise formation to create an artificial solar eclipse, allowing scientists to study the Sun\'s corona.' },
+
+        ];
+
+        // ══════════════════════════════════════════════════════
+        const CATS = [
+            { id: 'all', name: 'All 100 Questions', icon: '💕', bank: false },
+            { id: 'Polity', name: 'Polity & Governance', icon: '🏛️', bank: false },
+            { id: 'Economy', name: 'Economy & Budget', icon: '📈', bank: false },
+            { id: 'Banking', name: 'Banking & Finance', icon: '🏦', bank: true },
+            { id: 'International', name: 'International Affairs', icon: '🌍', bank: false },
+            { id: 'Environment', name: 'Environment & Climate', icon: '🌿', bank: false },
+            { id: 'Science & Tech', name: 'Science & Tech', icon: '🔬', bank: false },
+            { id: 'Awards', name: 'Awards & Sports', icon: '🏆', bank: false },
+            { id: 'Defence', name: 'Defence & Security', icon: '⚔️', bank: false },
+        ];
+
+        let quizQs = [], qi = 0, score = 0, correct = 0, wrong = 0, skipped = 0;
+        let timerInterval = null, timeLeft = 30;
+        let answered = [], quizMode = 'timed', selectedCat = 'all', catResults = {};
+
+        function init() {
+            const catList = document.getElementById('cat-list');
+            catList.innerHTML = CATS.map(c => {
+                const count = c.id === 'all' ? QUESTIONS.length : QUESTIONS.filter(q => q.cat === c.id).length;
+                return `<div class="cat-card ${c.bank ? 'bank' : ''} ${c.id === 'all' ? 'selected' : ''}" onclick="selectCat('${c.id}',this)">
+      <span class="cat-icon">${c.icon}</span>
+      <div class="cat-info"><div class="cat-name">${c.name}</div><div class="cat-count">${count} questions • 2024–25</div></div>
+      <div class="cat-check">${c.id === 'all' ? '✓' : ''}</div>
+    </div>`;
+            }).join('');
+        }
+
+        function selectCat(id, el) {
+            selectedCat = id;
+            document.querySelectorAll('.cat-card').forEach(c => { c.classList.remove('selected'); c.querySelector('.cat-check').textContent = ''; });
+            el.classList.add('selected'); el.querySelector('.cat-check').textContent = '✓';
+        }
+
+        function setMode(mode, el) {
+            quizMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function startFiltered() { startQuiz(selectedCat); }
+
+        function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+        function startQuiz(cat) {
+            let pool = cat === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.cat === cat);
+            if (quizMode === 'challenge') pool = pool.filter(q => q.exp && q.exp.length > 100);
+            quizQs = shuffle(pool).slice(0, Math.min(pool.length, 100));
+            qi = 0; score = 0; correct = 0; wrong = 0; skipped = 0;
+            answered = new Array(quizQs.length).fill(null);
+            catResults = {};
+            showScreen('quiz');
+            buildQGrid();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (qi >= quizQs.length) { showResult(); return; }
+            const q = quizQs[qi];
+            const pct = Math.round((qi / quizQs.length) * 100);
+            document.getElementById('prog-text').textContent = `Question ${qi + 1} of ${quizQs.length}`;
+            document.getElementById('prog-pct').textContent = pct + '%';
+            document.getElementById('prog-fill').style.width = pct + '%';
+            document.getElementById('score-chip').textContent = `Score: ${score}`;
+            const examMap = { upsc: 'UPSC', bank: 'Banking', both: 'UPSC + Banking' };
+            document.getElementById('q-meta').innerHTML =
+                `<span class="q-num">Q${qi + 1}</span>
+     <span class="q-cat-badge">${q.cat}</span>
+     <span class="q-exam-badge ${q.exam}">${examMap[q.exam] || q.exam}</span>
+     <span class="q-year-badge">📅 ${q.yr}</span>`;
+            document.getElementById('q-text').textContent = q.q;
+            const keys = ['A', 'B', 'C', 'D'];
+            document.getElementById('options').innerHTML = q.opts.map((o, i) =>
+                `<button class="opt" onclick="selectAnswer(${i})" id="opt-${i}">
+      <span class="opt-key">${keys[i]}</span>${o}
+    </button>`).join('');
+            document.getElementById('explanation').className = 'explanation';
+            document.getElementById('btn-next').className = 'btn-next';
+            document.getElementById('btn-skip').style.display = '';
+            updateQGrid();
+            clearInterval(timerInterval);
+            const timerEl = document.getElementById('timer-val');
+            if (quizMode === 'practice') { timerEl.textContent = '∞'; timerEl.className = 'timer-val'; }
+            else {
+                timeLeft = quizMode === 'challenge' ? 15 : 30;
+                timerEl.textContent = timeLeft; timerEl.className = 'timer-val';
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerEl.textContent = timeLeft;
+                    if (timeLeft <= 5) timerEl.className = 'timer-val warn';
+                    if (timeLeft <= 0) { clearInterval(timerInterval); autoSkip(); }
+                }, 1000);
+            }
+        }
+
+        function selectAnswer(idx) {
+            clearInterval(timerInterval);
+            const q = quizQs[qi];
+            document.querySelectorAll('.opt').forEach(o => o.disabled = true);
+            const isCorrect = idx === q.ans;
+            document.getElementById('opt-' + idx).classList.add(isCorrect ? 'correct' : 'wrong');
+            if (!isCorrect) document.getElementById('opt-' + q.ans).classList.add('correct');
+            if (isCorrect) { correct++; score += quizMode === 'challenge' ? 2 : 1; answered[qi] = 'correct'; }
+            else { wrong++; answered[qi] = 'wrong'; }
+            if (!catResults[q.cat]) catResults[q.cat] = { c: 0, t: 0 };
+            catResults[q.cat].t++;
+            if (isCorrect) catResults[q.cat].c++;
+            const exp = document.getElementById('explanation');
+            exp.innerHTML = `<strong>${isCorrect ? '✅ Correct!' : '❌ Wrong!'}</strong> ${q.exp}`;
+            exp.className = 'explanation show';
+            document.getElementById('btn-next').className = 'btn-next show';
+            document.getElementById('btn-skip').style.display = 'none';
+            updateQGrid();
+        }
+
+        function skipQuestion() {
+            clearInterval(timerInterval);
+            answered[qi] = 'skip'; skipped++;
+            updateQGrid(); qi++; loadQuestion();
+        }
+
+        function autoSkip() {
+            answered[qi] = 'skip'; skipped++;
+            updateQGrid();
+            setTimeout(() => { qi++; loadQuestion(); }, 600);
+        }
+
+        function nextQuestion() { qi++; loadQuestion(); }
+
+        function buildQGrid() {
+            document.getElementById('q-grid').innerHTML = quizQs.map((_, i) =>
+                `<div class="q-dot" id="qdot-${i}" onclick="jumpTo(${i})">${i + 1}</div>`).join('');
+        }
+
+        function updateQGrid() {
+            quizQs.forEach((_, i) => {
+                const dot = document.getElementById('qdot-' + i);
+                if (!dot) return;
+                dot.className = 'q-dot';
+                if (i === qi) dot.classList.add('current');
+                else if (answered[i] === 'correct') dot.classList.add('answered-correct');
+                else if (answered[i] === 'wrong') dot.classList.add('answered-wrong');
+                else if (answered[i] === 'skip') dot.classList.add('answered-skip');
+            });
+        }
+
+        function jumpTo(idx) {
+            if (answered[idx] !== null) return;
+            clearInterval(timerInterval); qi = idx; loadQuestion();
+        }
+
+        function showResult() {
+            clearInterval(timerInterval);
+            const total = quizQs.length;
+            const pct = Math.round((correct / total) * 100);
+            let grade, gradeClass, title, sub;
+            if (pct >= 80) { grade = 'A'; gradeClass = 'grade-A'; title = 'Excellent! 🌟'; sub = 'You are well prepared — keep it up baby! 💕'; }
+            else if (pct >= 60) { grade = 'B'; gradeClass = 'grade-B'; title = 'Good Performance! 👏'; sub = 'Almost there — a bit more revision! 💪'; }
+            else if (pct >= 40) { grade = 'C'; gradeClass = 'grade-C'; title = 'Average Score'; sub = 'Keep practising daily current affairs! 📚'; }
+            else { grade = 'D'; gradeClass = 'grade-D'; title = 'Needs More Work'; sub = 'Don\'t worry — focus and try again! 💕'; }
+            document.getElementById('res-grade').className = 'result-grade ' + gradeClass;
+            document.getElementById('res-grade').textContent = grade;
+            document.getElementById('res-title').textContent = title;
+            document.getElementById('res-sub').textContent = sub;
+            document.getElementById('res-score').textContent = pct + '%';
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skip').textContent = skipped;
+            const bars = document.getElementById('cat-bars');
+            bars.innerHTML = Object.entries(catResults).map(([cat, r]) => {
+                const p = Math.round((r.c / r.t) * 100);
+                const col = p >= 70 ? '#1a6b0f' : p >= 40 ? '#c9910a' : '#c0392b';
+                return `<div class="rbar-row">
+      <span class="rbar-label">${cat}</span>
+      <div class="rbar-track"><div class="rbar-fill" style="width:0%;background:${col}" data-w="${p}"></div></div>
+      <span class="rbar-val">${p}%</span>
+    </div>`;
+            }).join('');
+            showScreen('result');
+            setTimeout(() => { document.querySelectorAll('.rbar-fill').forEach(el => { el.style.width = el.dataset.w + '%'; }); }, 200);
+        }
+
+        function showHome() { showScreen('home'); }
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
